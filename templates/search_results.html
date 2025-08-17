@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de Búsqueda</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #141414;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Encabezado */
+        h1 {
+            color: #04a160;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        /* Mensaje de no resultados */
+        .no-results {
+            text-align: center;
+            font-size: 1.2em;
+            color: #a0a0a0;
+            margin-top: 50px;
+        }
+
+        /* Lista de películas en cuadrícula */
+        .movie-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            justify-items: center;
+        }
+
+        /* Tarjeta de película individual */
+        .movie-item {
+            background-color: #1c1c1c;
+            /* Color de fondo más oscuro */
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            text-align: center;
+            width: 100%;
+        }
+
+        .movie-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        /* Enlace de la película */
+        .movie-link {
+            text-decoration: none;
+            color: #ffffff;
+            /* Color blanco para el texto del enlace */
+            display: block;
+        }
+
+        /* Imagen del póster */
+        .movie-link img {
+            width: 100%;
+            height: auto;
+            border-bottom: 2px solid #04a160;
+        }
+
+        /* Detalles de la película */
+        .movie-details {
+            padding: 5px;
+        }
+
+        /* Título de la película */
+        .movie-title {
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 0 0 3px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #00d283;
+            /* Color verde claro para el título */
+        }
+
+        /* Año de lanzamiento */
+        .movie-year {
+            font-size: 0.8em;
+            color: #a0a0a0;
+            /* Color gris para el año */
+        }
+
+        /* Enlace para volver al inicio */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #04a160;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #00d283;
+            /* Cambio de color en el hover */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Resultados de búsqueda para: "{{ query }}"</h1>
+
+    {% if movies %}
+    <ul class="movie-list">
+        {% for movie in movies %}
+        <li class="movie-item">
+            <a href="/movie/{{ movie.id }}" class="movie-link">
+                <img src="{{ movie.get_full_poster_url() }}" alt="Póster de {{ movie.title }}">
+                <div class="movie-details">
+                    <div class="movie-title">{{ movie.title }}</div>
+                    <div class="movie-year">({{ movie.get_release_year() }})</div>
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="no-results">No se encontraron resultados para "{{ query }}".</p>
+    {% endif %}
+
+    <a href="/" class="back-link">Volver al inicio</a>
+
+</body>
+
+</html>
+```

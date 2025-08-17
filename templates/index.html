@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Películas Kaia</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            /* Fuente más moderna */
+            background-color: #000000;
+            color: #ffffff;
+            /* Color de texto principal blanco para mejor contraste */
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Header styling */
+        h1 {
+            /* Color de texto más vibrante con un degradado sutil */
+            background: linear-gradient(90deg, #04a160, #00d283);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Estilo de la fuente */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 3em;
+            font-weight: bold;
+
+            /* Sombra para el texto */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+
+            /* Otros ajustes */
+            text-align: center;
+            margin: 30px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Search form styling */
+        .search-form {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-form input[type="text"] {
+            padding: 10px;
+            border: 1px solid #04a160;
+            background-color: #1a1a1a;
+            /* Fondo oscuro para el input */
+            color: #ffffff;
+            /* Texto del input en blanco */
+            border-radius: 5px;
+            width: 300px;
+            max-width: 80%;
+        }
+
+        .search-form button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #04a160;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-form button:hover {
+            background-color: #03804d;
+            /* Un verde más oscuro al pasar el cursor */
+        }
+
+        /* Movie list styling */
+        .movie-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-item {
+            background-color: #1a1a1a;
+            /* Fondo más oscuro para las tarjetas */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            /* Sombra más oscura para destacar sobre el fondo */
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .movie-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+            /* Sombra más pronunciada en el hover */
+        }
+
+        .movie-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .movie-link img {
+            width: 100%;
+            height: auto;
+            border-bottom: 3px solid #04a160;
+            /* Borde inferior más grueso y verde */
+        }
+
+        /* Movie details styling */
+        .movie-details {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            color: #00d283;
+            /* Color verde más claro para el título */
+        }
+
+        .movie-year {
+            font-size: 0.9em;
+            color: #a0a0a0;
+            /* Gris claro para el año */
+            margin-bottom: 10px;
+        }
+
+        .movie-rating {
+            font-size: 1.1em;
+            color: #f39c12;
+            margin-bottom: 5px;
+        }
+
+        .movie-genres {
+            font-size: 0.9em;
+            color: #a0a0a0;
+            margin-bottom: 10px;
+        }
+
+        .movie-description {
+            font-size: 0.9em;
+            color: #d0d0d0;
+            /* Gris claro para la descripción */
+            text-align: left;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>NASAmovies.com</h1>
+
+    <form class="search-form" action="/search" method="get">
+        <input type="text" name="q" placeholder="Buscar películas...">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <ul class="movie-list">
+        {% for movie in movies %}
+        <li class="movie-item">
+            <a href="/movie/{{ movie.id }}" class="movie-link">
+                <img src="{{ movie.get_full_poster_url() }}" alt="{{ movie.title }} Poster">
+                <div class="movie-details">
+                    <h2 class="movie-title">{{ movie.title }}</h2>
+                    <p class="movie-year">({{ movie.get_release_year() }})</p>
+                    <p class="movie-rating">⭐️ {{ movie.get_rating() }}</p>
+                    <p class="movie-genres">{{ movie.get_genres() | join(", ") }}</p>
+                    <p class="movie-description">{{ movie.get_description() }}</p>
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+
+</html>
